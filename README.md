@@ -12,7 +12,7 @@
 <img src="assets/card-homelab-infra.svg" width="100%" alt="PRJ-02 · homelab-infra · En desarrollo"/>
 <img src="assets/card-deploy-stack.svg" width="100%" alt="PRJ-03 · deploy-stack · Próximamente"/>
 <img src="assets/sec-04.svg" width="100%" alt="04 // MÉTRICAS & ACTIVIDAD"/>
-<img src="profile/stats.svg" height="165" alt="Estadísticas de GitHub"/>
+<img src="profile/stats.svg" width="60%" alt="Estadísticas de GitHub"/>
 <img src="assets/sec-05.svg" width="100%" alt="05 // CONTACTO & REDES"/>
 <a href="https://github.com/dmmartin-asr"><img src="assets/btn-portfolio.svg" width="32%" alt="Portfolio"/></a>
 <img src="https://capsule-render.vercel.app/api?type=slice&color=0:D90429,35:0D1117,100:0D1117&height=110&section=footer&reversal=true&text=EOF%20//%20dmmartin&fontSize=18&fontColor=FF1E42&fontAlign=82&fontAlignY=58&animation=fadeIn" width="100%" alt=""/>
