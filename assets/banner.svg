@@ -1,0 +1,411 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">dmmartin // sys</title>
+  <desc id="desc">Sistemas · Redes · Automatización · Seguridad</desc>
+
+  <defs>
+    <!-- Fondos y efectos -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050505"/>
+      <stop offset="1" stop-color="#0D1117"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.78" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#D90429" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#D90429" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF1E42" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FF1E42" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#FF1E42" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF1E42" stop-opacity="0"/>
+      <stop offset="0.85" stop-color="#FF1E42" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FFD6DC" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="codefade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050505" stop-opacity="1"/>
+      <stop offset="0.18" stop-color="#050505" stop-opacity="0"/>
+      <stop offset="0.82" stop-color="#0D1117" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0D1117" stop-opacity="1"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#161B22" stroke-width="1"/>
+    </pattern>
+    <pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" opacity="0.35"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bigglow" x="-30%" y="-80%" width="160%" height="260%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="redglow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
+      <feFlood flood-color="#FF1E42" flood-opacity="0.45"/>
+      <feComposite in2="blur" operator="in" result="halo"/>
+      <feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="frame"><rect width="1200" height="320" rx="14"/></clipPath>
+    <clipPath id="typing">
+      <rect x="60" y="70" width="118" height="40">
+        <animate attributeName="width" values="118;118;380" keyTimes="0;0.25;1" dur="1.6s" fill="freeze"/>
+      </rect>
+    </clipPath>
+
+    <!-- Geometría de la red: versión normalizada (pathLength=1) para dibujar y lanzar pulsos -->
+    <path id="n-top"   d="M560 0V28H760L790 58V90H820" pathLength="1"/>
+    <path id="n-bot"   d="M0 312H540L562 290H700V260H800" pathLength="1"/>
+    <path id="n-a"     d="M820 90H900V60H960" pathLength="1"/>
+    <path id="n-b"     d="M960 60H1040V110H1100" pathLength="1"/>
+    <path id="n-c"     d="M820 90V150H900V190" pathLength="1"/>
+    <path id="n-d"     d="M900 190H980V230H1050" pathLength="1"/>
+    <path id="n-e"     d="M1100 110V180H1050V230" pathLength="1"/>
+    <path id="n-f"     d="M900 190V260H800" pathLength="1"/>
+    <path id="n-g"     d="M960 60V100L1000 140" pathLength="1"/>
+    <path id="n-h"     d="M1000 140H1070L1100 110" pathLength="1"/>
+    <path id="n-right" d="M1100 110H1160L1200 70" pathLength="1"/>
+    <path id="n-down"  d="M1050 230H1140V320" pathLength="1"/>
+
+    <!-- Misma geometría en longitud real, para el flujo de datos -->
+    <g id="raw">
+      <path d="M560 0V28H760L790 58V90H820"/>
+      <path d="M0 312H540L562 290H700V260H800"/>
+      <path d="M820 90H900V60H960"/>
+      <path d="M960 60H1040V110H1100"/>
+      <path d="M820 90V150H900V190"/>
+      <path d="M900 190H980V230H1050"/>
+      <path d="M1100 110V180H1050V230"/>
+      <path d="M900 190V260H800"/>
+      <path d="M960 60V100L1000 140"/>
+      <path d="M1000 140H1070L1100 110"/>
+      <path d="M1100 110H1160L1200 70"/>
+      <path d="M1050 230H1140V320"/>
+    </g>
+    <!-- Pistas paralelas tipo bus -->
+    <g id="bus">
+      <path d="M572 0V20H757L798 61V82"/>
+      <path d="M0 304H536L558 282H692V252"/>
+      <path d="M0 296H532L554 274H684"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <!-- ============ FONDO ============ -->
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+    <rect width="1200" height="320" fill="url(#vignette)"/>
+
+    <!-- ============ LLUVIA DE CÓDIGO (3 columnas a distinta velocidad) ============ -->
+    <g font-family="'JetBrains Mono','Fira Code',Consolas,'DejaVu Sans Mono','Courier New',monospace">
+      <!-- Columna A: bash / sysadmin -->
+      <g font-size="12" fill="#2D333B">
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="0 -336" dur="7s" repeatCount="indefinite"/>
+        <text x="560" y="20">#!/usr/bin/env bash</text>
+        <text x="560" y="48">set -euo pipefail</text>
+        <text x="560" y="76">for h in $(cat hosts.txt); do</text>
+        <text x="560" y="104">  nmap -sV -T4 --top-ports 100 $h</text>
+        <text x="560" y="132">done</text>
+        <text x="560" y="160">ss -tulpn | grep LISTEN</text>
+        <text x="560" y="188">ufw default deny incoming</text>
+        <text x="560" y="216">chmod 600 ~/.ssh/authorized_keys</text>
+        <text x="560" y="244">grep 'Failed password' auth.log</text>
+        <text x="560" y="272">systemctl restart sshd</text>
+        <text x="560" y="300">ip -br a | grep UP</text>
+        <text x="560" y="328">find / -perm -4000 2&gt;/dev/null</text>
+        <text x="560" y="356">#!/usr/bin/env bash</text>
+        <text x="560" y="384">set -euo pipefail</text>
+        <text x="560" y="412">for h in $(cat hosts.txt); do</text>
+        <text x="560" y="440">  nmap -sV -T4 --top-ports 100 $h</text>
+        <text x="560" y="468">done</text>
+        <text x="560" y="496">ss -tulpn | grep LISTEN</text>
+        <text x="560" y="524">ufw default deny incoming</text>
+        <text x="560" y="552">chmod 600 ~/.ssh/authorized_keys</text>
+        <text x="560" y="580">grep 'Failed password' auth.log</text>
+        <text x="560" y="608">systemctl restart sshd</text>
+        <text x="560" y="636">ip -br a | grep UP</text>
+        <text x="560" y="664">find / -perm -4000 2&gt;/dev/null</text>
+      </g>
+      <!-- Columna B: python / sql / recon (rojo oscuro, más rápida) -->
+      <g font-size="11" fill="#5C0F1D">
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="0 -336" dur="4.5s" repeatCount="indefinite"/>
+        <text x="872" y="20">import subprocess, json</text>
+        <text x="872" y="48">def audit(host):</text>
+        <text x="872" y="76">  r = scan(host)</text>
+        <text x="872" y="104">  return r.findings</text>
+        <text x="872" y="132">0x00401000 push rbp</text>
+        <text x="872" y="160">0x00401001 mov rbp,rsp</text>
+        <text x="872" y="188">SELECT * FROM logs</text>
+        <text x="872" y="216">WHERE level='CRIT';</text>
+        <text x="872" y="244">[*] handshake ok</text>
+        <text x="872" y="272">[+] 22/tcp open ssh</text>
+        <text x="872" y="300">[+] 443/tcp open https</text>
+        <text x="872" y="328">[!] CVE check: pass</text>
+        <text x="872" y="356">import subprocess, json</text>
+        <text x="872" y="384">def audit(host):</text>
+        <text x="872" y="412">  r = scan(host)</text>
+        <text x="872" y="440">  return r.findings</text>
+        <text x="872" y="468">0x00401000 push rbp</text>
+        <text x="872" y="496">0x00401001 mov rbp,rsp</text>
+        <text x="872" y="524">SELECT * FROM logs</text>
+        <text x="872" y="552">WHERE level='CRIT';</text>
+        <text x="872" y="580">[*] handshake ok</text>
+        <text x="872" y="608">[+] 22/tcp open ssh</text>
+        <text x="872" y="636">[+] 443/tcp open https</text>
+        <text x="872" y="664">[!] CVE check: pass</text>
+      </g>
+      <!-- Columna C: hex / binario (la más rápida) -->
+      <g font-size="10" fill="#3A0710">
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="0 -336" dur="2.6s" repeatCount="indefinite"/>
+        <text x="1080" y="20">7f 45 4c 46 02 01</text>
+        <text x="1080" y="48">0x1F 0xA3 0x9C</text>
+        <text x="1080" y="76">a9f3 22c1 0e7b</text>
+        <text x="1080" y="104">11010011 0110</text>
+        <text x="1080" y="132">de ad be ef 00</text>
+        <text x="1080" y="160">0x7ffd3a2c</text>
+        <text x="1080" y="188">4b 1e 9a 03 ff</text>
+        <text x="1080" y="216">10110100 1001</text>
+        <text x="1080" y="244">c0 a8 0a 01</text>
+        <text x="1080" y="272">0x0D1117</text>
+        <text x="1080" y="300">ff 1e 42 d9 04</text>
+        <text x="1080" y="328">01101101 0110</text>
+        <text x="1080" y="356">7f 45 4c 46 02 01</text>
+        <text x="1080" y="384">0x1F 0xA3 0x9C</text>
+        <text x="1080" y="412">a9f3 22c1 0e7b</text>
+        <text x="1080" y="440">11010011 0110</text>
+        <text x="1080" y="468">de ad be ef 00</text>
+        <text x="1080" y="496">0x7ffd3a2c</text>
+        <text x="1080" y="524">4b 1e 9a 03 ff</text>
+        <text x="1080" y="552">10110100 1001</text>
+        <text x="1080" y="580">c0 a8 0a 01</text>
+        <text x="1080" y="608">0x0D1117</text>
+        <text x="1080" y="636">ff 1e 42 d9 04</text>
+        <text x="1080" y="664">01101101 0110</text>
+      </g>
+    </g>
+    <rect x="540" width="660" height="320" fill="url(#codefade)"/>
+
+    <!-- Destellos de datos cruzando el banner -->
+    <g opacity="0.55">
+      <rect y="40" width="180" height="1.5" fill="url(#streak)">
+        <animate attributeName="x" from="-200" to="1250" dur="2.2s" begin="0.5s" repeatCount="indefinite"/>
+      </rect>
+      <rect y="140" width="140" height="1" fill="url(#streak)">
+        <animate attributeName="x" from="-200" to="1250" dur="2.9s" begin="1.8s" repeatCount="indefinite"/>
+      </rect>
+      <rect y="247" width="220" height="1.5" fill="url(#streak)">
+        <animate attributeName="x" from="-250" to="1250" dur="3.4s" begin="1.1s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- ============ RED / CIRCUITOS ============ -->
+    <!-- Capa 1: pista base ancha y oscura (efecto PCB) -->
+    <g fill="none" stroke="#2A0610" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <use xlink:href="#raw"/>
+    </g>
+    <g fill="none" stroke="#3A0710" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <use xlink:href="#bus"/>
+    </g>
+
+    <!-- Capa 2: trazo principal que se dibuja al cargar -->
+    <g fill="none" stroke="#B3122E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1">
+      <use xlink:href="#n-top" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.3s" fill="freeze"/></use>
+      <use xlink:href="#n-bot" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.5s" fill="freeze"/></use>
+      <use xlink:href="#n-a" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" begin="0.9s" dur="0.7s" fill="freeze"/></use>
+      <use xlink:href="#n-c" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" begin="0.9s" dur="0.7s" fill="freeze"/></use>
+      <use xlink:href="#n-f" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" begin="1.2s" dur="0.7s" fill="freeze"/></use>
+      <use xlink:href="#n-b" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" begin="1.5s" dur="0.7s" fill="freeze"/></use>
+      <use xlink:href="#n-d" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" begin="1.5s" dur="0.7s" fill="freeze"/></use>
+      <use xlink:href="#n-g" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" begin="1.6s" dur="0.6s" fill="freeze"/></use>
+      <use xlink:href="#n-h" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" begin="2.1s" dur="0.6s" fill="freeze"/></use>
+      <use xlink:href="#n-e" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" begin="2.1s" dur="0.7s" fill="freeze"/></use>
+      <use xlink:href="#n-right" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" begin="2.3s" dur="0.5s" fill="freeze"/></use>
+      <use xlink:href="#n-down" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" begin="2.4s" dur="0.5s" fill="freeze"/></use>
+    </g>
+
+    <!-- Capa 3: flujo continuo de datos (guiones que avanzan) -->
+    <g fill="none" stroke="#FF1E42" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 11" opacity="0" filter="url(#glow)">
+      <set attributeName="opacity" to="0.85" begin="2.6s"/>
+      <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="0.8s" repeatCount="indefinite"/>
+      <use xlink:href="#raw"/>
+    </g>
+    <g fill="none" stroke="#FF1E42" stroke-width="1" stroke-dasharray="2 14" opacity="0.6">
+      <animate attributeName="stroke-dashoffset" from="0" to="-32" dur="0.5s" repeatCount="indefinite"/>
+      <use xlink:href="#bus"/>
+    </g>
+
+    <!-- Capa 4: pulsos de alta energía (cometas) -->
+    <g fill="none" stroke="#FFC2CC" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.12 1.88" filter="url(#bigglow)">
+      <use xlink:href="#n-bot" stroke-dashoffset="0.12"><animate attributeName="stroke-dashoffset" values="0.12;-1" dur="2.4s" begin="2.8s" repeatCount="indefinite"/></use>
+      <use xlink:href="#n-top" stroke-dashoffset="0.12"><animate attributeName="stroke-dashoffset" values="0.12;-1" dur="1.9s" begin="3.1s" repeatCount="indefinite"/></use>
+      <use xlink:href="#n-a" stroke-dashoffset="0.12"><animate attributeName="stroke-dashoffset" values="0.12;-1" dur="1.1s" begin="3.4s" repeatCount="indefinite"/></use>
+      <use xlink:href="#n-b" stroke-dashoffset="0.12"><animate attributeName="stroke-dashoffset" values="0.12;-1" dur="1.3s" begin="3.0s" repeatCount="indefinite"/></use>
+      <use xlink:href="#n-c" stroke-dashoffset="0.12"><animate attributeName="stroke-dashoffset" values="0.12;-1" dur="1.2s" begin="3.7s" repeatCount="indefinite"/></use>
+      <use xlink:href="#n-d" stroke-dashoffset="0.12"><animate attributeName="stroke-dashoffset" values="0.12;-1" dur="1.4s" begin="3.2s" repeatCount="indefinite"/></use>
+      <use xlink:href="#n-e" stroke-dashoffset="0.12"><animate attributeName="stroke-dashoffset" values="0.12;-1" dur="1.3s" begin="3.9s" repeatCount="indefinite"/></use>
+      <use xlink:href="#n-f" stroke-dashoffset="0.12"><animate attributeName="stroke-dashoffset" values="0.12;-1" dur="1.0s" begin="3.5s" repeatCount="indefinite"/></use>
+      <use xlink:href="#n-g" stroke-dashoffset="0.12"><animate attributeName="stroke-dashoffset" values="0.12;-1" dur="0.9s" begin="4.1s" repeatCount="indefinite"/></use>
+      <use xlink:href="#n-h" stroke-dashoffset="0.12"><animate attributeName="stroke-dashoffset" values="0.12;-1" dur="0.9s" begin="3.3s" repeatCount="indefinite"/></use>
+      <use xlink:href="#n-right" stroke-dashoffset="0.12"><animate attributeName="stroke-dashoffset" values="0.12;-1" dur="0.8s" begin="3.6s" repeatCount="indefinite"/></use>
+      <use xlink:href="#n-down" stroke-dashoffset="0.12"><animate attributeName="stroke-dashoffset" values="0.12;-1" dur="0.9s" begin="4.0s" repeatCount="indefinite"/></use>
+    </g>
+
+    <!-- Vías (puntos de soldadura en los codos) -->
+    <g fill="#0D1117" stroke="#FF1E42" stroke-width="1.5" opacity="0">
+      <set attributeName="opacity" to="1" begin="2.4s"/>
+      <circle cx="560" cy="28" r="3"/>
+      <circle cx="760" cy="28" r="3"/>
+      <circle cx="790" cy="58" r="3"/>
+      <circle cx="562" cy="290" r="3"/>
+      <circle cx="700" cy="290" r="3"/>
+      <circle cx="900" cy="90" r="3"/>
+      <circle cx="1040" cy="60" r="3"/>
+      <circle cx="1040" cy="110" r="3"/>
+      <circle cx="820" cy="150" r="3"/>
+      <circle cx="980" cy="230" r="3"/>
+      <circle cx="1050" cy="180" r="3"/>
+      <circle cx="900" cy="260" r="3"/>
+      <circle cx="960" cy="100" r="3"/>
+      <circle cx="1070" cy="140" r="3"/>
+      <circle cx="1160" cy="110" r="3"/>
+      <circle cx="1140" cy="230" r="3"/>
+    </g>
+
+    <!-- ============ NODOS ============ -->
+    <g font-family="'JetBrains Mono','Fira Code',Consolas,'DejaVu Sans Mono','Courier New',monospace" font-size="11" fill="#8B949E">
+      <!-- fw01 -->
+      <g transform="translate(820 90)">
+        <circle r="7" fill="none" stroke="#FF1E42" stroke-width="1.5" opacity="0">
+          <animate attributeName="r" values="8;26" dur="2s" begin="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.9;0" dur="2s" begin="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="15" fill="none" stroke="#FF1E42" stroke-width="1" stroke-dasharray="3 5" opacity="0.7">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>
+        </circle>
+        <rect x="-8" y="-8" width="16" height="16" rx="2" fill="#0D1117" stroke="#FF1E42" stroke-width="2"/>
+        <rect x="-3" y="-3" width="6" height="6" fill="#FF1E42">
+          <animate attributeName="opacity" values="1;0.25;1" dur="0.9s" repeatCount="indefinite"/>
+        </rect>
+        <text x="-18" y="24" text-anchor="end">fw01</text>
+      </g>
+      <!-- srv-web -->
+      <g transform="translate(960 60)">
+        <circle r="13" fill="none" stroke="#FF1E42" stroke-width="1" stroke-dasharray="2 4" opacity="0.6">
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="5s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="7" fill="#0D1117" stroke="#FF1E42" stroke-width="2"/>
+        <circle r="2.5" fill="#FF1E42"><animate attributeName="opacity" values="1;0.3;1" dur="1.3s" repeatCount="indefinite"/></circle>
+        <text x="0" y="-20" text-anchor="middle">srv-web</text>
+      </g>
+      <!-- dc01 -->
+      <g transform="translate(1100 110)">
+        <circle r="7" fill="none" stroke="#FF1E42" stroke-width="1.5" opacity="0">
+          <animate attributeName="r" values="8;26" dur="2s" begin="2.7s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.9;0" dur="2s" begin="2.7s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="13" fill="none" stroke="#FF1E42" stroke-width="1" stroke-dasharray="2 4" opacity="0.6">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="7" fill="#0D1117" stroke="#FF1E42" stroke-width="2"/>
+        <circle r="2.5" fill="#FF1E42"><animate attributeName="opacity" values="1;0.3;1" dur="1.1s" repeatCount="indefinite"/></circle>
+        <text x="0" y="-20" text-anchor="middle">dc01</text>
+      </g>
+      <!-- db01 -->
+      <g transform="translate(1000 140)">
+        <circle r="12" fill="none" stroke="#FF1E42" stroke-width="1" stroke-dasharray="2 4" opacity="0.6">
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="6s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="6" fill="#0D1117" stroke="#FF1E42" stroke-width="2"/>
+        <circle r="2" fill="#FF1E42"><animate attributeName="opacity" values="1;0.3;1" dur="0.8s" repeatCount="indefinite"/></circle>
+        <text x="0" y="28" text-anchor="middle">db01</text>
+      </g>
+      <!-- core-sw (hub central) -->
+      <g transform="translate(900 190)">
+        <circle r="7" fill="none" stroke="#FF1E42" stroke-width="1.5" opacity="0">
+          <animate attributeName="r" values="10;32" dur="1.6s" begin="1.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.9;0" dur="1.6s" begin="1.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="19" fill="none" stroke="#FF1E42" stroke-width="1" stroke-dasharray="6 4 1 4" opacity="0.8">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <rect x="-9" y="-9" width="18" height="18" rx="2" fill="#0D1117" stroke="#FF1E42" stroke-width="2" transform="rotate(45)"/>
+        <circle r="3" fill="#FF1E42"><animate attributeName="opacity" values="1;0.2;1" dur="0.6s" repeatCount="indefinite"/></circle>
+        <text x="-24" y="-12" text-anchor="end">core-sw</text>
+      </g>
+      <!-- siem -->
+      <g transform="translate(1050 230)">
+        <circle r="7" fill="none" stroke="#FF1E42" stroke-width="1.5" opacity="0">
+          <animate attributeName="r" values="8;26" dur="2s" begin="3.3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.9;0" dur="2s" begin="3.3s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="13" fill="none" stroke="#FF1E42" stroke-width="1" stroke-dasharray="2 4" opacity="0.6">
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="4.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="7" fill="#0D1117" stroke="#FF1E42" stroke-width="2"/>
+        <circle r="2.5" fill="#FF1E42"><animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite"/></circle>
+        <text x="-18" y="-14" text-anchor="end">siem</text>
+      </g>
+      <!-- audit -->
+      <g transform="translate(800 260)">
+        <circle r="13" fill="none" stroke="#FF1E42" stroke-width="1" stroke-dasharray="2 4" opacity="0.6">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="7" fill="#0D1117" stroke="#FF1E42" stroke-width="2"/>
+        <circle r="2.5" fill="#FF1E42"><animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/></circle>
+        <text x="0" y="-20" text-anchor="middle">audit</text>
+      </g>
+    </g>
+
+    <!-- ============ TEXTO PRINCIPAL ============ -->
+    <g font-family="'JetBrains Mono','Fira Code',Consolas,'DejaVu Sans Mono','Courier New',monospace">
+      <!-- Prompt con efecto de tecleo -->
+      <g clip-path="url(#typing)">
+        <text x="70" y="96" font-size="16" fill="#8B949E"><tspan fill="#FF1E42">root@dmm</tspan><tspan fill="#C9D1D9">:~$</tspan> ./init --profile <tspan fill="#FF1E42">█<animate attributeName="fill-opacity" values="1;0;1" keyTimes="0;0.5;1" calcMode="discrete" dur="1s" repeatCount="indefinite"/></tspan></text>
+      </g>
+
+      <!-- Nick con glitch -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-4 0;5 1;-2 0;0 0;0 0" keyTimes="0;0.86;0.88;0.9;0.92;0.94;1" calcMode="discrete" dur="5s" repeatCount="indefinite"/>
+        <text x="72" y="170" font-size="66" font-weight="700" fill="#FF1E42" letter-spacing="-1" opacity="0">dmmartin // sys<animate attributeName="opacity" values="0;0;0.75;0;0.55;0;0" keyTimes="0;0.86;0.88;0.9;0.92;0.94;1" calcMode="discrete" dur="5s" repeatCount="indefinite"/></text>
+        <text x="66" y="172" font-size="66" font-weight="700" fill="#F0F6FC" letter-spacing="-1" filter="url(#redglow)">dmmartin<tspan fill="#FF1E42"> // sys<animate attributeName="fill-opacity" values="1;1;0.25;1;0.4;1;1" keyTimes="0;0.86;0.88;0.9;0.92;0.94;1" dur="5s" repeatCount="indefinite"/></tspan></text>
+      </g>
+
+      <text x="70" y="214" font-size="17" letter-spacing="2" fill="#C9D1D9">SISTEMAS · REDES · AUTOMATIZACIÓN · SEGURIDAD</text>
+
+      <rect x="70" y="232" width="0" height="3" fill="#D90429">
+        <animate attributeName="width" from="0" to="180" begin="0.4s" dur="1.2s" fill="freeze"/>
+      </rect>
+      <rect x="70" y="231" width="24" height="5" fill="#FF1E42" filter="url(#glow)" opacity="0">
+        <set attributeName="opacity" to="1" begin="1.6s"/>
+        <animate attributeName="x" values="70;226;70" dur="3s" begin="1.6s" repeatCount="indefinite"/>
+      </rect>
+
+      <text x="70" y="268" font-size="13" letter-spacing="1" fill="#8B949E"><tspan fill="#FF1E42">●<animate attributeName="fill-opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite"/></tspan> ONLINE  │  2.º ASIR  │  HOMELAB: UP</text>
+
+      <!-- Log de arranque rotativo -->
+      <g font-size="12" fill="#6E7681">
+        <text x="70" y="292"><tspan fill="#FF1E42">[ OK ]</tspan> Started OpenSSH server daemon<animate attributeName="opacity" values="1;0;0;0" keyTimes="0;0.25;0.5;0.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
+        <text x="70" y="292" opacity="0"><tspan fill="#FF1E42">[ OK ]</tspan> Reached target Network is Online<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.25;0.5;0.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
+        <text x="70" y="292" opacity="0"><tspan fill="#FF1E42">[ OK ]</tspan> wazuh-agent connected to siem<animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.25;0.5;0.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
+        <text x="70" y="292" opacity="0"><tspan fill="#FF1E42">[SCAN]</tspan> sentinel-audit: 0 critical findings<animate attributeName="opacity" values="0;0;0;1" keyTimes="0;0.25;0.5;0.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
+      </g>
+    </g>
+
+    <!-- Barrido de escáner + textura CRT -->
+    <rect x="-240" y="0" width="240" height="320" fill="url(#scan)">
+      <animate attributeName="x" from="-240" to="1200" dur="5s" repeatCount="indefinite"/>
+    </rect>
+    <rect width="1200" height="320" fill="url(#crt)"/>
+
+    <!-- Esquinas tipo HUD -->
+    <g fill="none" stroke="#FF1E42" stroke-width="2">
+      <path d="M18 46V18H46"/>
+      <path d="M1182 274V302H1154"/>
+    </g>
+    <text x="1182" y="22" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#6E7681" text-anchor="end" opacity="0">SYS://LAB-NODE-01<set attributeName="opacity" to="1" begin="2.6s"/></text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="14" fill="none" stroke="#161B22"/>
+</svg>
