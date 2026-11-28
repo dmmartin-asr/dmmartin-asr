@@ -12,7 +12,9 @@
       <feGaussianBlur stdDeviation="3.5" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <clipPath id="frame"><rect width="1200" height="44" rx="12"/></clipPath>
   </defs>
+  <g clip-path="url(#frame)">
   <rect width="1200" height="44" fill="#0D1117"/>
   <rect width="1200" height="44" fill="url(#grid)"/>
   
@@ -34,4 +36,6 @@
     <rect x="-7" y="-7" width="14" height="14" fill="#0D1117" stroke="#FF1E42" stroke-width="2" transform="rotate(45)"/>
     <circle r="2.5" fill="#FF1E42"><animate attributeName="opacity" values="1;0.2;1" dur="0.7s" repeatCount="indefinite"/></circle>
   </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="43" rx="12" fill="none" stroke="#161B22"/>
 </svg>

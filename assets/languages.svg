@@ -12,7 +12,9 @@
       <feGaussianBlur stdDeviation="3.5" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <clipPath id="frame"><rect width="1200" height="160" rx="12"/></clipPath>
   </defs>
+  <g clip-path="url(#frame)">
   <rect width="1200" height="160" fill="#0D1117"/>
   <rect width="1200" height="160" fill="url(#grid)"/>
   <g font-family="'JetBrains Mono','Fira Code',Consolas,'DejaVu Sans Mono','Courier New',monospace">
@@ -44,4 +46,6 @@
       <rect x="800" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.80s"/></rect><rect x="833" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.88s"/></rect><rect x="866" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.96s"/></rect><rect x="899" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="932" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="965" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="998" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="1031" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="1064" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="1097" y="112" width="28" height="12" rx="2" fill="#161B22"/>
     </g>
   </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="159" rx="12" fill="none" stroke="#161B22"/>
 </svg>
