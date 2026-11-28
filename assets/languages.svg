@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="160" viewBox="0 0 1200 160" role="img" aria-label="Idiomas">
+  <title>Idiomas</title>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#161B22" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-200%" width="140%" height="500%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bigglow" x="-20%" y="-300%" width="140%" height="700%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="160" fill="#0D1117"/>
+  <rect width="1200" height="160" fill="url(#grid)"/>
+  <g font-family="'JetBrains Mono','Fira Code',Consolas,'DejaVu Sans Mono','Courier New',monospace">
+    <text x="30" y="28" font-size="13" letter-spacing="3" fill="#FF1E42">&gt; IDIOMAS // LANGUAGES</text>
+    <path d="M250 24H1170" stroke="#30363D" stroke-dasharray="2 4"/>
+    
+    <g>
+      <rect x="30" y="44" width="350" height="100" rx="6" fill="#050505" fill-opacity="0.85" stroke="#30363D"/>
+      <text x="46" y="92" font-size="34" font-weight="700" fill="#FF1E42">ES</text>
+      <text x="110" y="76" font-size="18" font-weight="700" fill="#F0F6FC">Español</text>
+      <text x="110" y="98" font-size="12" letter-spacing="2" fill="#8B949E">NATIVO</text>
+      <text x="370" y="76" font-size="13" fill="#F0F6FC" text-anchor="end">100%</text>
+      <rect x="40" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.30s"/></rect><rect x="73" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.38s"/></rect><rect x="106" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.46s"/></rect><rect x="139" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.54s"/></rect><rect x="172" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.62s"/></rect><rect x="205" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.70s"/></rect><rect x="238" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.78s"/></rect><rect x="271" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.86s"/></rect><rect x="304" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.94s"/></rect><rect x="337" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="1.02s"/></rect>
+    </g>
+    <g>
+      <rect x="410" y="44" width="350" height="100" rx="6" fill="#050505" fill-opacity="0.85" stroke="#30363D"/>
+      <text x="426" y="92" font-size="34" font-weight="700" fill="#FF1E42">EN</text>
+      <text x="490" y="76" font-size="18" font-weight="700" fill="#F0F6FC">Inglés</text>
+      <text x="490" y="98" font-size="12" letter-spacing="2" fill="#8B949E">INTERMEDIO</text>
+      <text x="750" y="76" font-size="13" fill="#F0F6FC" text-anchor="end">60%</text>
+      <rect x="420" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.55s"/></rect><rect x="453" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.63s"/></rect><rect x="486" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.71s"/></rect><rect x="519" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.79s"/></rect><rect x="552" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.87s"/></rect><rect x="585" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.95s"/></rect><rect x="618" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="651" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="684" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="717" y="112" width="28" height="12" rx="2" fill="#161B22"/>
+    </g>
+    <g>
+      <rect x="790" y="44" width="350" height="100" rx="6" fill="#050505" fill-opacity="0.85" stroke="#30363D"/>
+      <text x="806" y="92" font-size="34" font-weight="700" fill="#FF1E42">FR</text>
+      <text x="870" y="76" font-size="18" font-weight="700" fill="#F0F6FC">Francés</text>
+      <text x="870" y="98" font-size="12" letter-spacing="2" fill="#8B949E">BÁSICO</text>
+      <text x="1130" y="76" font-size="13" fill="#F0F6FC" text-anchor="end">30%</text>
+      <rect x="800" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.80s"/></rect><rect x="833" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.88s"/></rect><rect x="866" y="112" width="28" height="12" rx="2" fill="#FF1E42" opacity="0" filter="url(#glow)"><set attributeName="opacity" to="1" begin="0.96s"/></rect><rect x="899" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="932" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="965" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="998" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="1031" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="1064" y="112" width="28" height="12" rx="2" fill="#161B22"/><rect x="1097" y="112" width="28" height="12" rx="2" fill="#161B22"/>
+    </g>
+  </g>
+</svg>

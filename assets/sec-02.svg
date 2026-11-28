@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="84" viewBox="0 0 1200 84" role="img" aria-label="02 // STACK TÉCNICO &amp; HERRAMIENTAS">
   <title>02 // STACK TÉCNICO &amp; HERRAMIENTAS</title>
   <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#161B22" stroke-width="1"/>
+    </pattern>
     <filter id="glow" x="-20%" y="-200%" width="140%" height="500%">
       <feGaussianBlur stdDeviation="2" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -11,6 +14,7 @@
     </filter>
   </defs>
   <rect width="1200" height="84" fill="#0D1117"/>
+  <rect width="1200" height="84" fill="url(#grid)"/>
   <path d="M10 40V14H36" fill="none" stroke="#FF1E42" stroke-width="2"/>
   <path d="M10 80H1190" stroke="#161B22" stroke-width="1"/>
   <text x="40" y="58" font-family="'JetBrains Mono','Fira Code',Consolas,'DejaVu Sans Mono','Courier New',monospace"><tspan font-size="30" font-weight="700" fill="#FF1E42">02</tspan><tspan font-size="24" fill="#6E7681"> // </tspan><tspan font-size="24" font-weight="700" fill="#F0F6FC" letter-spacing="1">STACK TÉCNICO &amp; HERRAMIENTAS</tspan></text>
